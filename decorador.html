@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>El Decorador de Reforma - Tienda de Materiales</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+    body {
+      background-color: #f0f2f5;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #2c3e50, #34495e);
+      color: #fff;
+      padding: 1.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      margin-bottom: 0.3rem;
+    }
+    header p {
+      opacity: 0.9;
+    }
+    nav {
+      background-color: #1a252f;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 1rem;
+      transition: all 0.3s ease;
+    }
+    nav a:hover {
+      background-color: #2c3e50;
+      border-radius: 0.5rem;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1561758064-f5d9a4f5c9b3?ixlib=rb-4.0.3&q=80') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 4rem 1rem;
+      border-radius: 1rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0.5rem auto;
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .producto {
+      background-color: #fff;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .producto img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .producto-info {
+      padding: 1rem;
+    }
+    .producto h3 {
+      margin-bottom: 0.5rem;
+      color: #2c3e50;
+    }
+    .producto p {
+      color: #666;
+      margin-bottom: 0.8rem;
+    }
+    .producto span {
+      color: #e74c3c;
+      font-weight: bold;
+    }
+    .producto button {
+      background: #2c3e50;
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .producto button:hover {
+      background: #34495e;
+      transform: translateY(-1px);
+    }
+
+    .carrito {
+      margin-top: 3rem;
+      background-color: #fff;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .carrito h2 {
+      margin-bottom: 1rem;
+      color: #2c3e50;
+    }
+    .carrito-lista {
+      list-style: none;
+      margin-bottom: 1rem;
+    }
+    .carrito-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+    }
+    .carrito-precio {
+      color: #e74c3c;
+      font-weight: 500;
+    }
+    .total {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    .vaciar {
+      margin-top: 1rem;
+      background: #e74c3c;
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+    .vaciar:hover {
+      background: #c0392b;
+    }
+    footer {
+      background-color: #1a252f;
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>El Decorador de Reforma</h1>
+    <p>Tu tienda de materiales para construcción y reformas</p>
+  </header>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#carrito">Carrito</a>
+  </nav>
+
+  <main>
+    <section id="inicio" class="hero">
+      <h2>Calidad y profesionalismo en cada obra</h2>
+      <p>En El Decorador de Reforma encontrarás materiales de construcción, pintura, azulejos, cemento, herramientas y todo lo que necesitas para tu reforma.</p>
+    </section>
+
+    <section id="productos">
+      <h2>Nuestros productos</h2>
+      <div class="productos">
+        <div class="producto" data-nombre="Cemento Premium" data-precio="250">
+          <img src="https://images.unsplash.com/photo-1561758064-f5d9a4f5c9b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Cemento" />
+          <div class="producto-info">
+            <h3>Cemento Premium</h3>
+            <p>Calidad superior para construcción y acabados.</p>
+            <span>$250.00 MXN</span><br/>
+            <button onclick="agregarAlCarrito('Cemento Premium', 250)">Añadir al carrito</button>
+          </div>
+        </div>
+
+        <div class="producto" data-nombre="Azulejo Cerámico" data-precio="120">
+          <img src="https://images.unsplash.com/photo-1560184897-ae7b663f0b5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Azulejo" />
+          <div class="producto-info">
+            <h3>Azulejo Cerámico</h3>
+            <p>Perfecto para baños y cocinas modernas.</p>
+            <span>$120.00 MXN</span><br/>
+            <button onclick="agregarAlCarrito('Azulejo Cerámico', 120)">Añadir al carrito</button>
+          </div>
+        </div>
+
+        <div class="producto" data-nombre="Pintura Acrílica" data-precio="180">
+          <img src="https://images.unsplash.com/photo-1606761568490-4f59b3f5e5c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Pintura" />
+          <div class="producto-info">
+            <h3>Pintura Acrílica</h3>
+            <p>Colores vivos y duraderos para interiores.</p>
+            <span>$180.00 MXN</span><br/>
+            <button onclick="agregarAlCarrito('Pintura Acrílica', 180)">Añadir al carrito</button>
+          </div>
+        </div>
+
+        <div class="producto" data-nombre="Placa de yeso" data-precio="110">
+          <img src="https://images.unsplash.com/photo-1531111911141-5b3c3866e521?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Placa de yeso" />
+          <div class="producto-info">
+            <h3>Placa de yeso</h3>
+            <p>Para divisiones y techos ligeros.</p>
+            <span>$110.00 MXN</span><br/>
+            <button onclick="agregarAlCarrito('Placa de yeso', 110)">Añadir al carrito</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="carrito" class="carrito">
+      <h2>Carrito de compras</h2>
+      <ul id="lista-carrito" class="carrito-lista"></ul>
+      <p class="total">Total: $<span id="total">0</span> MXN</p>
+      <button onclick="vaciarCarrito()" class="vaciar">Vaciar carrito</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>El Decorador de Reforma &copy; 2026 | Tienda de materiales de construcción en Oaxaca</p>
+  </footer>
+
+  <script>
+    const carrito = [];
+
+    function agregarAlCarrito(nombre, precio) {
+      carrito.push({ nombre, precio });
+      actualizarCarrito();
+      alert(`Producto "${nombre}" añadido al carrito.`);
+    }
+
+    function actualizarCarrito() {
+      const lista = document.getElementById("lista-carrito");
+      const totalElement = document.getElementById("total");
+
+      lista.innerHTML = "";
+      let total = 0;
+
+      carrito.forEach(item => {
+        const li = document.createElement("li");
+        li.classList.add("carrito-item");
+
+        const nombre = document.createElement("span");
+        nombre.textContent = item.nombre;
+
+        const precio = document.createElement("span");
+        precio.classList.add("carrito-precio");
+        precio.textContent = `$${item.precio.toFixed(2)} MXN`;
+
+        li.appendChild(nombre);
+        li.appendChild(precio);
+        lista.appendChild(li);
+
+        total += item.precio;
+      });
+
+      totalElement.textContent = total.toFixed(2);
+    }
+
+    function vaciarCarrito() {
+      carrito.length = 0;
+      actualizarCarrito();
+    }
+  </script>
+</body>
+</html> 
